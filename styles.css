@@ -323,7 +323,7 @@ button, input { font: inherit; }
 @media (max-width: 767px) {
   .container { width: calc(100% - 48px); }
   .wordmark { font-size: 20px; line-height: 24px; }
-  .hero { min-height: 685px; }
+  .hero { min-height: 0; }
   .site-header { flex-wrap: wrap; min-height: 60px; padding-top: 12px; column-gap: 12px; }
   .site-logo { width: 105.6px; }
   .site-nav { gap: clamp(8px, 3.59vw, 14px); }
@@ -333,19 +333,24 @@ button, input { font: inherit; }
   .hero h1 { font-size: clamp(36px, 11.026vw, 43px); line-height: 1.047; }
   .hero p, .story p { font-size: 15px; line-height: 23px; }
   .hero-actions { gap: 4px 17px; }
-  .hero-art { inset: auto 0 0; height: 360px; }
+  .hero-art {
+    position: relative;
+    inset: auto;
+    width: min(100%, 390px);
+    margin: 16px auto 0;
+  }
 
   .sage-field {
-    top: 41px;
-    left: calc(50% - 139px);
-    width: min(96.154vw, 375px);
+    top: 10.5%;
+    right: 0;
+    left: auto;
+    width: 86%;
   }
 
   .espresso {
-    top: 0;
-    left: calc(50% - 187px);
-    width: min(100vw, 390px);
-    max-width: none;
+    position: relative;
+    inset: auto;
+    width: 100%;
   }
 
   .stories-layout { padding-block: 48px; gap: 46px; }
@@ -367,13 +372,11 @@ button, input { font: inherit; }
   .footer-brand p { margin-top: -3px; }
   .footer-nav { gap: 18px; }
   .newsletter-form { min-width: 0; }
-  .newsletter input { flex: 1 1 0; width: 0; }
+  .newsletter input { flex: 1 1 0; width: 0; font-size: 16px; }
 }
 
 @media (max-width: 360px) {
   .site-nav .text-link { font-size: 14px; }
   .hero-actions { column-gap: 10px; }
   .hero-actions .button { padding-inline: 18px; }
-  .sage-field { left: 14%; }
-  .espresso { left: 0; }
 }
